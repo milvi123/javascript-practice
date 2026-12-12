@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Практикум — JavaScript</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <aside class="sidebar">
+            <p class="nav-caption">ЗАДАНИЯ ЗА СЕМЕСТР</p>
+            <nav class="navigation" aria-label="Темы практических работ">
+                <button type="button" data-topic="conditions" aria-pressed="false">
+                    <span>01</span>Условия
+                </button>
+                <button type="button" data-topic="loops" aria-pressed="false">
+                    <span>02</span>Циклы
+                </button>
+                <button type="button" data-topic="functions" aria-pressed="false">
+                    <span>03</span>Функции
+                </button>
+                <button type="button" data-topic="arrays" aria-pressed="false">
+                    <span>04</span>Массивы
+                </button>
+                <button type="button" data-topic="tasks" aria-pressed="false">
+                    <span>05</span>Список дел
+                </button>
+                <button type="button" data-topic="library" aria-pressed="true" class="active">
+                    <span>06</span>Библиотека
+                </button>
+            </nav>
+        </aside>
+
+        <main>
+
+            <section id="library" class="topic" aria-labelledby="library-title">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ТЕМА 06 · ОБЪЕКТЫ И DOM</p>
+                        <h1 id="library-title">Библиотека</h1>
+                        <p class="page-description">
+                            Добавление, поиск и учёт книг.
+                        </p>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div><span>Всего книг</span><strong id="books-total">3</strong></div>
+                    </div>
+                    <div class="stat">
+                        <div><span>В наличии</span><strong id="books-available">2</strong></div>
+                    </div>
+                    <div class="stat">
+                        <div><span>Выдано</span><strong id="books-issued">1</strong></div>
+                    </div>
+                </div>
+                <div class="library-layout">
+                    <div class="panel collection">
+                        <div class="panel-heading">
+                            <h2>Книжная полка</h2>
+                            <span id="books-count" class="count-label">3 книги</span>
+                        </div>
+                        <form id="book-search-form" class="search-form">
+                            <label class="sr-only" for="book-search">Название книги</label
+                            ><input
+                                id="book-search"
+                                type="search"
+                                placeholder="Найти книгу по названию"
+                                autocomplete="off"
+                            /><button type="submit" class="button secondary">Найти</button>
+                        </form>
+                        <div class="filters" aria-label="Фильтр книг">
+                            <button
+                                type="button"
+                                id="all-books"
+                                class="filter active"
+                                aria-pressed="true"
+                            >
+                                Все книги</button
+                            ><button
+                                type="button"
+                                id="available-books"
+                                class="filter"
+                                aria-pressed="false"
+                            >
+                                В наличии</button
+                            ><button type="button" id="reset-books" class="reset-button">
+                                Сбросить
+                            </button>
+                        </div>
+                        <div id="book-list" class="book-list"></div>
+                        <p id="book-list-message" class="list-message" role="status"></p>
+                    </div>
+                    <div class="library-right">
+                        <div class="panel add-book-panel">
+                            <h2>Новая книга</h2>
+                            <form id="book-form" novalidate>
+                                <label for="book-title">Название</label
+                                ><input
+                                    id="book-title"
+                                    placeholder="Например, Маленький принц"
+                                    maxlength="150"
+                                    required
+                                />
+                                <label for="book-author">Автор</label
+                                ><input
+                                    id="book-author"
+                                    placeholder="Имя и фамилия автора"
+                                    maxlength="100"
+                                    required
+                                />
+                                <label for="book-year">Год издания</label
+                                ><input
+                                    id="book-year"
+                                    type="number"
+                                    placeholder="Например, 1943"
+                                    min="1"
+                                    step="1"
+                                    required
+                                />
+                                <button class="button primary full-width" type="submit">
+                                    Добавить книгу
+                                </button>
+                                <p id="book-message" class="message" role="status"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conditions" class="topic" aria-labelledby="conditions-title" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ТЕМА 01 · ЛОГИЧЕСКИЕ ОПЕРАТОРЫ</p>
+                        <h1 id="conditions-title">Условия</h1>
+                        <p class="page-description">
+                            Проверка заказа с помощью условий и логических операторов.
+                        </p>
+                    </div>
+                </div>
+                <div class="exercise-grid">
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 1</span>
+                        <h2>Отмена заказа</h2>
+                        <p>
+                            Владелец может отменить новый или обрабатываемый заказ до отправки.
+                            Администратор — также после отправки. Завершённый заказ отменить нельзя.
+                        </p>
+                        <form id="order-form">
+                            <label for="order-status">Статус заказа</label
+                            ><select id="order-status">
+                                <option value="new">Новый</option>
+                                <option value="processing" selected>Обрабатывается</option>
+                                <option value="completed">Завершён</option></select
+                            ><label for="user-role">Роль пользователя</label
+                            ><select id="user-role">
+                                <option value="owner">Владелец</option>
+                                <option value="admin">Администратор</option>
+                                <option value="guest">Гость</option></select
+                            ><label class="checkbox-label"
+                                ><input id="order-shipped" type="checkbox" />Заказ уже
+                                отправлен</label
+                            ><button class="button primary" type="submit">Проверить заказ</button>
+                        </form>
+                        <pre id="order-result" class="result" role="status">
+Выберите условия и проверьте заказ.</pre
+                        >
+                    </article>
+                </div>
+            </section>
+
+            <section id="loops" class="topic" aria-labelledby="loops-title" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ТЕМА 02 · FOR, BREAK И CONTINUE</p>
+                        <h1 id="loops-title">Циклы</h1>
+                        <p class="page-description">
+                            Шесть небольших задач на циклы. Запустите любую, чтобы увидеть
+                            результат.
+                        </p>
+                    </div>
+                </div>
+                <div class="exercise-grid">
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 2.1</span>
+                        <h2>Кратные трём</h2>
+                        <p>Вывести числа от 1 до 30, которые делятся на 3 без остатка.</p>
+                        <button class="button primary" data-run="multiples">Показать числа</button>
+                        <pre id="multiples-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 2.2</span>
+                        <h2>Стоимость корзины</h2>
+                        <p>В корзине 6 товаров по 250 ₽. Сложим цены по очереди.</p>
+                        <button class="button primary" data-run="cart">Посчитать корзину</button>
+                        <pre id="cart-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 2.3</span>
+                        <h2>Чётные и нечётные</h2>
+                        <p>Посчитать чётные и нечётные числа от 1 до 25 включительно.</p>
+                        <button class="button primary" data-run="parity">Посчитать числа</button>
+                        <pre id="parity-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 2.4</span>
+                        <h2>Обработка заказов</h2>
+                        <p>Пропустим отменённые заказы № 3 и № 6, остановимся на № 8.</p>
+                        <button class="button primary" data-run="orders">Обработать заказы</button>
+                        <pre id="orders-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 2.5</span>
+                        <h2>Три попытки</h2>
+                        <p>
+                            Введите учебный PIN-код в диалоговом окне. Правильный код:
+                            <strong>2468</strong>.
+                        </p>
+                        <button class="button primary" data-run="pin">Ввести PIN-код</button>
+                        <pre id="pin-result" class="result" role="status">
+Доступно не более трёх попыток.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 2.6</span>
+                        <h2>Простое число</h2>
+                        <p>Проверим, есть ли у числа 29 делители, кроме 1 и самого числа.</p>
+                        <button class="button primary" data-run="prime">Проверить число 29</button>
+                        <pre id="prime-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                </div>
+            </section>
+
+            <section id="functions" class="topic" aria-labelledby="functions-title" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ТЕМА 03 · ФУНКЦИИ И CALLBACK</p>
+                        <h1 id="functions-title">
+                            Функции
+                        </h1>
+                        <p class="page-description">
+                            Меняйте исходные данные и проверяйте работу функций.
+                        </p>
+                    </div>
+                </div>
+                <div class="exercise-grid">
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 3.1</span>
+                        <h2>Проверка возраста</h2>
+                        <p>Функция checkAge(age) возвращает разрешение или отказ.</p>
+                        <label for="age-input">Возраст</label
+                        ><input id="age-input" type="number" min="0" max="150" value="18" /><button
+                            class="button primary"
+                            data-run="age"
+                        >
+                            Проверить
+                        </button>
+                        <pre id="age-result" class="result" role="status">
+Также проверим возраст 16, 18 и 25 лет.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 3.2</span>
+                        <h2>Цена со скидкой</h2>
+                        <p>calculateDiscount(price, discount). Допустимая скидка — от 0 до 50%.</p>
+                        <div class="field-row">
+                            <div>
+                                <label for="discount-price">Цена, ₽</label
+                                ><input id="discount-price" type="number" min="0" value="4000" />
+                            </div>
+                            <div>
+                                <label for="discount-percent">Скидка, %</label
+                                ><input id="discount-percent" type="number" value="15" />
+                            </div>
+                        </div>
+                        <button class="button primary" data-run="discount">Рассчитать</button>
+                        <pre id="discount-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 3.3</span>
+                        <h2>Чётные в диапазоне</h2>
+                        <p>countEven(start, end) считает чётные числа, включая границы.</p>
+                        <div class="field-row">
+                            <div>
+                                <label for="range-start">Начало</label
+                                ><input id="range-start" type="number" value="1" />
+                            </div>
+                            <div>
+                                <label for="range-end">Конец</label
+                                ><input id="range-end" type="number" value="10" />
+                            </div>
+                        </div>
+                        <button class="button primary" data-run="even">Посчитать</button>
+                        <pre id="even-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 3.4</span>
+                        <h2>Надёжный пароль</h2>
+                        <p>
+                            Минимум 8 символов, одна цифра и одна заглавная латинская буква.
+                            Проверяем циклом, без регулярных выражений.
+                        </p>
+                        <label for="password-input">Учебный пароль</label
+                        ><input
+                            id="password-input"
+                            type="password"
+                            value="Password1"
+                            autocomplete="off"
+                        /><button class="button primary" data-run="password">Проверить</button>
+                        <pre id="password-result" class="result" role="status">
+Используйте выдуманный пароль для проверки.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 3.5</span>
+                        <h2>Два приветствия</h2>
+                        <p>Передадим в createMessage(name, callback) две функции приветствия.</p>
+                        <label for="greeting-name">Имя</label
+                        ><input id="greeting-name" value="Анна" maxlength="100" /><button
+                            class="button primary"
+                            data-run="greeting"
+                        >
+                            Поздороваться
+                        </button>
+                        <pre id="greeting-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 3.6</span>
+                        <h2>Операции с заказом</h2>
+                        <p>
+                            processOrder(total, operation) отдельно применит скидку 15% и доставку
+                            350 ₽.
+                        </p>
+                        <label for="operation-total">Стоимость заказа, ₽</label
+                        ><input id="operation-total" type="number" min="0" value="4000" /><button
+                            class="button primary"
+                            data-run="operation"
+                        >
+                            Выполнить операции
+                        </button>
+                        <pre id="operation-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                    <article class="panel exercise">
+                        <span class="exercise-number">ЗАДАНИЕ 3.7</span>
+                        <h2>Доставка или скидка</h2>
+                        <p>
+                            До 3000 ₽ добавляем доставку 350 ₽. От 3000 ₽ применяем скидку 10%.
+                            Стоимость вводится в диалоговом окне.
+                        </p>
+                        <button class="button primary" data-run="choice">Ввести стоимость</button>
+                        <pre id="choice-result" class="result" role="status">
+Результат появится здесь.</pre
+                        >
+                    </article>
+                </div>
+            </section>
+
+            <section id="arrays" class="topic" aria-labelledby="arrays-title" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ТЕМА 04 · МЕТОДЫ МАССИВОВ</p>
+                        <h1 id="arrays-title">
+                            Массивы
+                        </h1>
+                        <p class="page-description">
+                            Фильтруем, пересчитываем, находим и удаляем элементы массива.
+                        </p>
+                    </div>
+                </div>
+                <article class="panel exercise">
+                    <span class="exercise-number">ЗАДАНИЕ 4.1</span>
+                    <h2>Обработка заказов</h2>
+                    <p>Исходные суммы заказов: 450, 1200, 850, 3000, 1750, 600, 4200 ₽.</p>
+                    <div class="method-tags">
+                        <span>filter()</span><span>map()</span><span>find()</span
+                        ><span>findIndex()</span><span>splice()</span><span>forEach()</span>
+                    </div>
+                    <button class="button primary" data-run="arrays">Выполнить все шаги</button>
+                    <pre id="arrays-result" class="result" role="status">
+Здесь появятся результаты каждого шага.</pre
+                    >
+                </article>
+            </section>
+
+            <section id="tasks" class="topic" aria-labelledby="tasks-title" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ТЕМА 05 · МАССИВЫ, DOM И СОБЫТИЯ</p>
+                        <h1 id="tasks-title">Мой список дел</h1>
+                        <p class="page-description">
+                            Добавление, поиск и редактирование задач.
+                        </p>
+                    </div>
+                </div>
+                <div class="panel tasks-panel">
+                    <div class="panel-heading">
+                        <h2>Мои задачи</h2>
+                        <span id="tasks-count" class="count-label">0 задач</span>
+                    </div>
+                    <form id="task-form">
+                        <label for="task-input">Название задачи</label>
+                        <div class="task-input-row">
+                            <input
+                                id="task-input"
+                                placeholder="Что нужно сделать?"
+                                maxlength="200"
+                                autocomplete="off"
+                            /><button id="task-submit" class="button primary" type="submit">
+                                Добавить</button
+                            ><button id="task-search" class="button secondary" type="button">
+                                Найти</button
+                            ><button id="task-cancel" class="button secondary" type="button" hidden>
+                                Отмена
+                            </button>
+                        </div>
+                    </form>
+                    <p id="task-message" class="message" role="status"></p>
+                    <ul id="task-list" class="task-list"></ul>
+                </div>
+            </section>
+
+        </main>
+    </body>
+</html>

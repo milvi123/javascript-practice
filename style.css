@@ -1,0 +1,396 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1240px;
+    margin: 28px auto;
+    padding: 0 16px;
+    background: white;
+    color: black;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1 {
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+h3, p {
+    margin: 8px 0;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    padding: 8px 14px;
+    border: 1px solid black;
+    border-radius: 4px;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+.secondary, .filter, .reset-button, .navigation button, .delete-button {
+    background: white;
+    color: black;
+}
+
+.secondary:hover, .filter:hover, .reset-button:hover,
+.navigation button:hover, .delete-button:hover {
+    background: black;
+    color: white;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid black;
+    border-radius: 0;
+    background: white;
+    color: black;
+    accent-color: black;
+}
+
+input::placeholder {
+    color: black;
+    opacity: 1;
+}
+
+label {
+    display: block;
+    margin: 10px 0 4px;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid black;
+    outline-offset: 2px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 28px;
+    align-self: start;
+    padding: 18px;
+    border-radius: 4px;
+    background: black;
+    color: white;
+}
+
+.nav-caption {
+    margin: 0 0 10px;
+    font-weight: bold;
+}
+
+.navigation, .filters, .task-input-row, .search-form, .book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filters button.active {
+    font-weight: bold;
+    background: black;
+    color: white;
+}
+
+.navigation button > span {
+    margin-right: 6px;
+}
+
+.page-heading {
+    margin: 0 0 24px;
+}
+
+.eyebrow, .exercise-number, .count-label {
+    font-size: 13px;
+    color: black;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    padding: 12px;
+    border: 1px solid black;
+    border-radius: 4px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+}
+
+.panel {
+    margin-bottom: 24px;
+    padding: 18px;
+    border: 1px solid black;
+    border-radius: 4px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.search-form {
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.search-form input {
+    flex: 1 1 180px;
+}
+
+.search-form label {
+    flex-basis: 100%;
+    margin-top: 0;
+}
+
+.filters {
+    margin-bottom: 12px;
+}
+
+.book-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid black;
+}
+
+.book-details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.book-title {
+    font-size: 16px;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.book-actions {
+    flex-shrink: 0;
+}
+
+.badge {
+    padding: 2px 8px;
+    border: 1px solid black;
+    font-size: 12px;
+}
+
+.badge.issued {
+    background: black;
+    color: white;
+}
+
+.add-book-panel {
+    max-width: 420px;
+}
+
+.full-width, .exercise > button, .exercise form > button {
+    margin-top: 12px;
+}
+
+.message, .list-message {
+    overflow-wrap: anywhere;
+}
+
+.message.error {
+    color: black;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.exercise {
+    padding-bottom: 24px;
+    border-bottom: 1px solid black;
+}
+
+.exercise input, .exercise select {
+    max-width: 420px;
+}
+
+.field-row {
+    display: flex;
+    gap: 16px;
+    max-width: 420px;
+}
+
+.field-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-label input {
+    width: auto;
+}
+
+.result {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 12px;
+    border: 1px solid black;
+    font-size: 14px;
+}
+
+.method-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: monospace;
+}
+
+.task-input-row input {
+    flex: 1 1 220px;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid black;
+}
+
+.task-row > span {
+    flex: 1;
+    min-width: 120px;
+    overflow-wrap: anywhere;
+}
+
+.task-row.found {
+    outline: 2px solid black;
+}
+
+@media (max-width: 600px) {
+    .book-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+.navigation {
+    flex-direction: column;
+}
+
+.navigation button {
+    width: 100%;
+    border-color: white;
+    background: black;
+    color: white;
+    text-align: left;
+}
+
+.navigation button.active, .navigation button:hover {
+    background: white;
+    color: black;
+}
+
+.library-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 20px;
+    align-items: start;
+}
+
+.add-book-panel {
+    max-width: none;
+}
+
+.book-row {
+    flex-wrap: wrap;
+}
+
+.book-actions {
+    margin-left: auto;
+}
+
+@media (max-width: 1100px) {
+    .library-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    body {
+        display: block;
+        margin-top: 16px;
+    }
+
+    .sidebar {
+        position: static;
+        margin-bottom: 24px;
+    }
+
+    .navigation {
+        flex-direction: row;
+    }
+
+    .navigation button {
+        width: auto;
+    }
+}
+
+@media (max-width: 400px) {
+    .stats {
+        gap: 6px;
+    }
+
+    .stat {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .panel {
+        padding: 12px;
+    }
+}
