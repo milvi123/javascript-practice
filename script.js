@@ -1,16 +1,9 @@
-const topicButtons = document.querySelectorAll("[data-topic]");
+const topicSelect = document.getElementById("topic-select");
 const topics = document.querySelectorAll(".topic");
 
-topicButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-        topics.forEach(function (topic) {
-            topic.hidden = topic.id !== button.dataset.topic;
-        });
-        topicButtons.forEach(function (item) {
-            const active = item === button;
-            item.classList.toggle("active", active);
-            item.setAttribute("aria-pressed", active);
-        });
+topicSelect.addEventListener("change", function () {
+    topics.forEach(function (topic) {
+        topic.hidden = topic.id !== topicSelect.value;
     });
 });
 
@@ -494,27 +487,24 @@ function renderBooks() {
         visibleBooks = foundBook ? [foundBook] : [];
     }
     visibleBooks.forEach(function (book) {
-        const row = document.createElement("article");
+        const row = document.createElement("tr");
         row.className = "book-row";
-        const details = document.createElement("div");
+        const details = document.createElement("td");
         details.className = "book-details";
-        const title = document.createElement("h3");
+        const title = document.createElement("span");
         title.className = "book-title";
         title.textContent = book.title;
-        const author = document.createElement("p");
+        const author = document.createElement("td");
         author.className = "book-author";
         author.textContent = book.author;
-        const meta = document.createElement("div");
-        meta.className = "book-meta";
-        const year = document.createElement("span");
+        const year = document.createElement("td");
         year.className = "book-year";
         year.textContent = book.year + " г.";
-        const status = document.createElement("span");
+        const status = document.createElement("td");
         status.className = book.available ? "badge" : "badge issued";
         status.textContent = book.available ? "В наличии" : "Выдана";
-        meta.append(year, status);
-        details.append(title, author, meta);
-        const actions = document.createElement("div");
+        details.append(title);
+        const actions = document.createElement("td");
         actions.className = "book-actions";
         const toggle = createButton(
             book.available ? "Выдать" : "Вернуть",
@@ -541,7 +531,7 @@ function renderBooks() {
         });
         remove.setAttribute("aria-label", "Удалить книгу: " + book.title);
         actions.append(toggle, remove);
-        row.append(details, actions);
+        row.append(details, author, year, status, actions);
         list.append(row);
     });
     const availableCount = books.filter(function (book) {
